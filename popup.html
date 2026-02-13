@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>CSS Highlighter</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 12px; width: 320px; }
+    .row { display: flex; gap: 8px; margin-top: 10px; }
+    .row.tight { gap: 6px; }
+    input { width: 100%; padding: 8px; box-sizing: border-box; }
+    button { padding: 8px 10px; cursor: pointer; }
+    button.small { padding: 8px 8px; min-width: 44px; }
+    .navpos { margin-left: auto; font-size: 12px; color: #444; align-self: center; }
+    .meta { margin-top: 10px; font-size: 13px; }
+    .count { font-weight: bold; }
+    .error { margin-top: 8px; color: #b00020; font-size: 12px; min-height: 16px; }
+    .hint { margin-top: 8px; font-size: 12px; color: #666; }
+    code { background: #f3f3f3; padding: 1px 4px; border-radius: 4px; }
+  </style>
+</head>
+<body>
+  <div>
+    <div><strong>CSS селектор</strong></div>
+    <input id="selector" placeholder=".btn, #header, div > a[href]" autocomplete="off"/>
+
+    <div class="row">
+      <button id="highlight">Подсветить</button>
+      <button id="clear" title="Снять подсветку">Очистить</button>
+    </div>
+
+    <div class="row tight">
+      <button class="small" id="prev" title="Предыдущий подсвеченный элемент">◀</button>
+      <button class="small" id="next" title="Следующий подсвеченный элемент">▶</button>
+      <div class="navpos" id="pos">—</div>
+    </div>
+
+    <div class="meta">
+      Найдено: <span class="count" id="count">0</span>
+    </div>
+
+    <div class="error" id="error"></div>
+
+    <div class="hint">
+      Пример: <code>a[href*="login"]</code> или <code>div.card:nth-child(2)</code>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

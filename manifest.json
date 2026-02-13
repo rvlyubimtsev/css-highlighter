@@ -1,0 +1,21 @@
+{
+  "name": "CSS Selector Highlighter",
+  "description": "Подсветка элементов по CSS-селектору и подсчёт количества на странице.",
+  "version": "1.0.0",
+  "manifest_version": 3,
+  "action": {
+    "default_title": "CSS Highlighter",
+    "default_popup": "popup.html"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "permissions": ["activeTab", "storage", "tabs"],
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
